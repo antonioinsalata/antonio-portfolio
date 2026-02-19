@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi sono | Antonio Insalata</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div id="cursor-glow"></div>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">Antonio.dev</div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">Chi sono</a></li>
+        <li><a href="skills.html">Competenze</a></li>
+        <li><a href="contact.html">Contatti</a></li>
+    </ul>
+</nav>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="reveal">
+    <h2>Chi sono</h2>
+
+    <p class="about-intro">
+        Ciao, sono <strong>Antonio Insalata</strong>.  
+        Sto costruendo il mio percorso come <strong>Full-Stack Developer</strong>,
+        con l'obiettivo di creare applicazioni moderne, performanti e curate nei dettagli.
+    </p>
+
+    <div class="about-grid">
+
+        <div class="about-card">
+            <h3>🎯 Obiettivo</h3>
+            <p>
+                Diventare uno sviluppatore completo capace di progettare,
+                sviluppare e ottimizzare applicazioni web moderne.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>💡 Mentalità</h3>
+            <p>
+                Crescita continua, studio quotidiano e attenzione
+                ai dettagli sono la base del mio percorso.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>⚙️ Stack attuale</h3>
+            <p>
+                HTML, CSS, JavaScript.  
+                Attualmente sto approfondendo React e tecnologie backend.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="reveal">
+    <h2>Il mio percorso</h2>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <span>2025</span>
+            <p>Prime basi nello sviluppo web e studio di HTML & CSS.</p>
+        </div>
+
+        <div class="timeline-item">
+            <span>2025</span>
+            <p>Approfondimento JavaScript e realizzazione dei primi progetti completi.</p>
+        </div>
+
+        <div class="timeline-item">
+            <span>2026</span>
+            <p>Focus sullo sviluppo Full-Stack e creazione portfolio professionale.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+/* ===== PARTICLE BACKGROUND ===== */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+for (let i = 0; i < 60; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 3,
+        speedX: Math.random() - 0.5,
+        speedY: Math.random() - 0.5
+    });
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "rgba(255,255,255,0.7)";
+    particles.forEach(p => {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        if (p.x > canvas.width || p.x < 0) p.speedX *= -1;
+        if (p.y > canvas.height || p.y < 0) p.speedY *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+    });
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* ===== GLOW FOLLOW MOUSE ===== */
+const glow = document.getElementById("cursor-glow");
+document.addEventListener("mousemove", e => {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+});
+
+/* ===== SCROLL REVEAL ===== */
+function revealOnScroll() {
+    document.querySelectorAll('.reveal').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+            el.classList.add('active');
+        }
+    });
+}
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);
+
+/* ===== DARK / LIGHT TOGGLE ===== */
+const toggle = document.createElement("div");
+toggle.innerText = "🌗";
+toggle.classList.add("toggle-mode");
+document.querySelector("nav").appendChild(toggle);
+
+toggle.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+});
+</script>
+
+</body>
+</html>
